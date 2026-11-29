@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SmartCourier Cloud | Admin Dashboard</title>
+
+    <!-- Bootstrap -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <!-- Bootstrap Icons -->
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    >
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">
+                <i class="bi bi-box-seam-fill"></i>
+            </div>
+
+            <div>
+                <h4>SmartCourier</h4>
+                <small>CLOUD SYSTEM</small>
+            </div>
+        </div>
+
+        <div class="menu-heading">MAIN MENU</div>
+
+        <nav class="sidebar-menu">
+
+            <button class="nav-link active" data-page="dashboard">
+                <i class="bi bi-grid-1x2-fill"></i>
+                <span>Dashboard</span>
+            </button>
+
+            <button class="nav-link" data-page="parcels">
+                <i class="bi bi-box-seam"></i>
+                <span>Parcel Management</span>
+            </button>
+
+            <button class="nav-link" data-page="dispatcher">
+                <i class="bi bi-diagram-3"></i>
+                <span>Dispatcher</span>
+            </button>
+
+            <button class="nav-link" data-page="drivers">
+                <i class="bi bi-person-badge"></i>
+                <span>Driver Management</span>
+            </button>
+
+            <button class="nav-link" data-page="tracking">
+                <i class="bi bi-geo-alt"></i>
+                <span>Customer Tracking</span>
+            </button>
+
+            <button class="nav-link" data-page="reports">
+                <i class="bi bi-bar-chart"></i>
+                <span>Delivery Reports</span>
+            </button>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="admin-profile">
+                <div class="profile-avatar">A</div>
+
+                <div>
+                    <strong>Admin User</strong>
+                    <small>Administrator</small>
+                </div>
+            </div>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div class="d-flex align-items-center gap-3">
+
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="bi bi-list"></i>
+                </button>
+
+                <div>
+                    <h5 id="pageTitle">Dashboard</h5>
+                    <small>Welcome back, Admin!</small>
+                </div>
+
+            </div>
+
+            <div class="topbar-right">
+
+                <div class="today-date">
+                    <i class="bi bi-calendar3"></i>
+                    <span id="todayDate"></span>
+                </div>
+
+                <div class="notification-icon">
+                    <i class="bi bi-bell"></i>
+                    <span></span>
+                </div>
+
+                <div class="top-avatar">A</div>
+
+            </div>
+
+        </header>
+
+
+        <!-- DASHBOARD PAGE -->
+        <section class="page-section active" id="dashboardPage">
+
+            <div class="page-heading">
+                <div>
+                    <h3>Dashboard Overview</h3>
+                    <p>Monitor your courier operations and deliveries.</p>
+                </div>
+
+                <button class="primary-btn" id="goToParcels">
+                    <i class="bi bi-plus-lg"></i>
+                    Add New Parcel
+                </button>
+            </div>
+
+
+            <!-- STATISTICS -->
+            <div class="row g-3 stats-row">
+
+                <div class="col-xl-3 col-md-6">
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Total Parcels</span>
+                            <div class="stat-icon blue">
+                                <i class="bi bi-box-seam"></i>
+                            </div>
+                        </div>
+
+                        <h2 id="totalParcels">0</h2>
+                        <small>All registered parcels</small>
+                    </div>
+                </div>
+
+
+                <div class="col-xl-3 col-md-6">
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Delivered</span>
+                            <div class="stat-icon green">
+                                <i class="bi bi-check-circle"></i>
+                            </div>
+                        </div>
+
+                        <h2 id="deliveredParcels">0</h2>
+                        <small>Successfully delivered</small>
+                    </div>
+                </div>
+
+
+                <div class="col-xl-3 col-md-6">
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Pending</span>
+                            <div class="stat-icon orange">
+                                <i class="bi bi-clock"></i>
+                            </div>
+                        </div>
+
+                        <h2 id="pendingParcels">0</h2>
+                        <small>Waiting for delivery</small>
+                    </div>
+                </div>
+
+
+                <div class="col-xl-3 col-md-6">
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Failed</span>
+                            <div class="stat-icon red">
+                                <i class="bi bi-x-circle"></i>
+                            </div>
+                        </div>
+
+                        <h2 id="failedParcels">0</h2>
+                        <small>Unsuccessful deliveries</small>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- CHART AND DRIVER CARD -->
+            <div class="row g-3 mt-2">
+
+                <div class="col-lg-8">
+
+                    <div class="content-card chart-card">
+
+                        <div class="card-heading">
+                            <div>
+                                <h5>Delivery Performance</h5>
+                                <p>Parcel delivery overview</p>
+                            </div>
+
+                            <span class="chart-label">Demo Data</span>
+                        </div>
+
+                        <div class="chart-container">
+                            <canvas id="deliveryChart"></canvas>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-lg-4">
+
+                    <div class="content-card driver-summary">
+
+                        <h5>Delivery Summary</h5>
+                        <p>Current parcel distribution</p>
+
+                        <div class="summary-item">
+                            <span>Delivered</span>
+                            <strong id="summaryDelivered">0</strong>
+                        </div>
+
+                        <div class="progress mb-3">
+                            <div class="progress-bar bg-success"
+                                 id="deliveredProgress"
+                                 style="width:0%">
+                            </div>
+                        </div>
+
+
+                        <div class="summary-item">
+                            <span>Pending</span>
+                            <strong id="summaryPending">0</strong>
+                        </div>
+
+                        <div class="progress mb-3">
+                            <div class="progress-bar bg-warning"
+                                 id="pendingProgress"
+                                 style="width:0%">
+                            </div>
+                        </div>
+
+
+                        <div class="summary-item">
+                            <span>Failed</span>
+                            <strong id="summaryFailed">0</strong>
+                        </div>
+
+                        <div class="progress">
+                            <div class="progress-bar bg-danger"
+                                 id="failedProgress"
+                                 style="width:0%">
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- RECENT PARCELS -->
+            <div class="content-card mt-4">
+
+                <div class="card-heading">
+                    <div>
+                        <h5>Recent Parcels</h5>
+                        <p>Latest registered parcels</p>
+                    </div>
+
+                    <button class="text-btn" id="viewAllParcels">
+                        View All <i class="bi bi-arrow-right"></i>
+                    </button>
+                </div>
+
+                <div class="table-responsive">
+
+                    <table class="table custom-table">
+
+                        <thead>
+                            <tr>
+                                <th>Tracking ID</th>
+                                <th>Customer</th>
+                                <th>Destination</th>
+                                <th>Driver</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="recentParcelTable"></tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PARCEL MANAGEMENT PAGE -->
+        <section class="page-section" id="parcelsPage">
+
+            <div class="page-heading">
+                <div>
+                    <h3>Parcel Management</h3>
+                    <p>Register and manage all courier parcels.</p>
+                </div>
+            </div>
+
+
+            <!-- ADD PARCEL FORM -->
+            <div class="content-card mb-4">
+
+                <div class="card-heading">
+                    <div>
+                        <h5>Register New Parcel</h5>
+                        <p>Enter the parcel information below.</p>
+                    </div>
+
+                    <i class="bi bi-box-seam form-heading-icon"></i>
+                </div>
+
+
+                <form id="parcelForm">
+
+                    <div class="row g-3">
+
+                        <div class="col-md-6">
+                            <label>Tracking ID</label>
+                            <input type="text"
+                                   class="form-control"
+                                   id="trackingId"
+                                   placeholder="Example: SC1001"
+                                   required>
+                        </div>
+
+
+                        <div class="col-md-6">
+                            <label>Customer Name</label>
+                            <input type="text"
+                                   class="form-control"
+                                   id="customerName"
+                                   placeholder="Enter customer name"
+                                   required>
+                        </div>
+
+
+                        <div class="col-md-6">
+                            <label>Phone Number</label>
+                            <input type="text"
+                                   class="form-control"
+                                   id="customerPhone"
+                                   placeholder="Demo phone number"
+                                   required>
+                        </div>
+
+
+                        <div class="col-md-6">
+                            <label>Destination</label>
+                            <input type="text"
+                                   class="form-control"
+                                   id="destination"
+                                   placeholder="Enter destination"
+                                   required>
+                        </div>
+
+
+                        <div class="col-md-6">
+                            <label>Assigned Driver</label>
+                            <select class="form-select" id="driverName">
+                                <option value="Not Assigned">Not Assigned</option>
+                                <option value="Rahim">Rahim</option>
+                                <option value="Karim">Karim</option>
+                                <option value="Hasan">Hasan</option>
+                            </select>
+                        </div>
+
+
+                        <div class="col-md-6">
+                            <label>Parcel Status</label>
+                            <select class="form-select" id="parcelStatus">
+                                <option value="Pending">Pending</option>
+                                <option value="Out for Delivery">Out for Delivery</option>
+                                <option value="Delivered">Delivered</option>
+                                <option value="Failed">Failed</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+
+                    <div class="mt-4">
+                        <button type="submit" class="primary-btn">
+                            <i class="bi bi-plus-circle"></i>
+                            Register Parcel
+                        </button>
+
+                        <button type="reset" class="secondary-btn">
+                            Clear Form
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
+
+
+            <!-- PARCEL TABLE -->
+            <div class="content-card">
+
+                <div class="card-heading">
+                    <div>
+                        <h5>All Parcels</h5>
+                        <p>Search, update and manage parcel records.</p>
+                    </div>
+                </div>
+
+
+                <div class="row g-2 mb-3">
+
+                    <div class="col-md-8">
+                        <input type="search"
+                               class="form-control"
+                               id="parcelSearch"
+                               placeholder="Search by Tracking ID or Customer Name">
+                    </div>
+
+                    <div class="col-md-4">
+                        <select class="form-select" id="statusFilter">
+                            <option value="All">All Statuses</option>
+                            <option value="Pending">Pending</option>
+                            <option value="Out for Delivery">Out for Delivery</option>
+                            <option value="Delivered">Delivered</option>
+                            <option value="Failed">Failed</option>
+                        </select>
+                    </div>
+
+                </div>
+
+
+                <div class="table-responsive">
+
+                    <table class="table custom-table">
+
+                        <thead>
+                            <tr>
+                                <th>Tracking ID</th>
+                                <th>Customer</th>
+                                <th>Destination</th>
+                                <th>Driver</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="parcelTable"></tbody>
+
+                    </table>
+
+                </div>
+
+                <div id="parcelCount" class="table-footer"></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- DISPATCHER DASHBOARD -->
+<section class="page-section" id="dispatcherPage">
+
+    <div class="page-heading">
+        <div>
+            <h3>Dispatcher Dashboard</h3>
+            <p>Assign parcels to drivers and monitor delivery operations.</p>
+        </div>
+    </div>
+
+    <div class="row g-3 mb-4">
+
+        <div class="col-md-4">
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Total Parcels</span>
+                    <div class="stat-icon blue">
+                        <i class="bi bi-box-seam"></i>
+                    </div>
+                </div>
+                <h2 id="dispatchTotal">0</h2>
+                <small>Registered parcels</small>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Unassigned Parcels</span>
+                    <div class="stat-icon orange">
+                        <i class="bi bi-person-plus"></i>
+                    </div>
+                </div>
+                <h2 id="unassignedTotal">0</h2>
+                <small>Waiting for driver assignment</small>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Out for Delivery</span>
+                    <div class="stat-icon green">
+                        <i class="bi bi-truck"></i>
+                    </div>
+                </div>
+                <h2 id="dispatchActive">0</h2>
+                <small>Currently on delivery</small>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="content-card">
+
+        <div class="card-heading">
+            <div>
+                <h5>Parcel Assignment Board</h5>
+                <p>Choose a driver for each parcel.</p>
+            </div>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table custom-table">
+
+                <thead>
+                    <tr>
+                        <th>Tracking ID</th>
+                        <th>Customer</th>
+                        <th>Destination</th>
+                        <th>Current Driver</th>
+                        <th>Assign Driver</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody id="dispatcherTable"></tbody>
+
+            </table>
+        </div>
+
+    </div>
+
+</section>
+
+
+        <!-- DRIVER DASHBOARD -->
+<section class="page-section" id="driversPage">
+
+    <div class="page-heading">
+        <div>
+            <h3>Driver Dashboard</h3>
+            <p>View assigned parcels and update delivery status.</p>
+        </div>
+    </div>
+
+    <div class="content-card mb-4">
+
+        <div class="row align-items-end g-3">
+
+            <div class="col-md-6">
+                <label class="form-label">Select Driver</label>
+
+                <select class="form-select" id="driverFilter">
+                    <option value="Rahim">Rahim</option>
+                    <option value="Karim">Karim</option>
+                    <option value="Hasan">Hasan</option>
+                </select>
+            </div>
+
+            <div class="col-md-6">
+                <p class="mb-1 text-secondary small">
+                    Selected Driver's Assigned Parcels
+                </p>
+                <h4 id="driverParcelCount">0</h4>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="content-card">
+
+        <div class="card-heading">
+            <div>
+                <h5>My Delivery Tasks</h5>
+                <p>Update the status after each delivery attempt.</p>
+            </div>
+        </div>
+
+        <div class="table-responsive">
+
+            <table class="table custom-table">
+
+                <thead>
+                    <tr>
+                        <th>Tracking ID</th>
+                        <th>Customer</th>
+                        <th>Destination</th>
+                        <th>Current Status</th>
+                        <th>Update Status</th>
+                    </tr>
+                </thead>
+
+                <tbody id="driverTable"></tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+        <!-- CUSTOMER TRACKING PAGE -->
+<section class="page-section" id="trackingPage">
+
+    <div class="page-heading">
+        <div>
+            <h3>Track Your Parcel</h3>
+            <p>Enter your tracking ID to check the latest parcel status.</p>
+        </div>
+    </div>
+
+    <div class="content-card tracking-search-card">
+
+        <div class="tracking-search-content">
+
+            <div class="tracking-icon">
+                <i class="bi bi-box-seam"></i>
+            </div>
+
+            <h4>Where is your parcel?</h4>
+
+            <p>Enter your unique Tracking ID below.</p>
+
+            <form id="trackingForm">
+
+                <div class="input-group">
+
+                    <input
+                        type="text"
+                        class="form-control"
+                        id="trackingSearch"
+                        placeholder="Example: SC1001"
+                        required
+                    >
+
+                    <button class="primary-btn" type="submit">
+                        <i class="bi bi-search"></i>
+                        Track
+                    </button>
+
+                </div>
+
+            </form>
+
+            <small class="text-secondary">
+                Use a Tracking ID registered in this demo website.
+            </small>
+
+        </div>
+
+    </div>
+
+    <div id="trackingResult" class="mt-4"></div>
+
+</section>
+
+
+        <!-- DELIVERY REPORTS -->
+<section class="page-section" id="reportsPage">
+
+    <div class="page-heading">
+        <div>
+            <h3>Delivery Reports</h3>
+            <p>Monitor delivery results and driver performance.</p>
+        </div>
+
+        <button class="secondary-btn" id="printReport">
+            <i class="bi bi-printer"></i>
+            Print Report
+        </button>
+    </div>
+
+
+    <div class="row g-3">
+
+        <div class="col-md-3">
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Total Parcels</span>
+                    <i class="bi bi-box-seam"></i>
+                </div>
+                <h2 id="reportTotal">0</h2>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Delivered</span>
+                    <i class="bi bi-check-circle text-success"></i>
+                </div>
+                <h2 id="reportDelivered">0</h2>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Failed</span>
+                    <i class="bi bi-x-circle text-danger"></i>
+                </div>
+                <h2 id="reportFailed">0</h2>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Success Rate</span>
+                    <i class="bi bi-graph-up-arrow text-primary"></i>
+                </div>
+                <h2 id="reportSuccessRate">0%</h2>
+            </div>
+        </div>
+
+    </div>
+
+
+    <div class="row g-3 mt-2">
+
+        <div class="col-lg-7">
+
+            <div class="content-card">
+
+                <div class="card-heading">
+                    <div>
+                        <h5>Parcel Status Distribution</h5>
+                        <p>Current delivery statistics</p>
+                    </div>
+                </div>
+
+                <div style="height:280px;position:relative;">
+                    <canvas id="reportChart"></canvas>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="col-lg-5">
+
+            <div class="content-card">
+
+                <div class="card-heading">
+                    <div>
+                        <h5>Driver Performance</h5>
+                        <p>Delivered parcels by driver</p>
+                    </div>
+                </div>
+
+                <div id="driverPerformance"></div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="content-card mt-4">
+
+        <div class="card-heading">
+            <div>
+                <h5>Delivery Report Details</h5>
+                <p>Complete parcel delivery records</p>
+            </div>
+        </div>
+
+        <div class="table-responsive">
+
+            <table class="table custom-table">
+
+                <thead>
+                    <tr>
+                        <th>Tracking ID</th>
+                        <th>Customer</th>
+                        <th>Driver</th>
+                        <th>Destination</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody id="reportTable"></tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+        <footer class="main-footer">
+            SmartCourier Cloud | Academic Project Prototype
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- JavaScript -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="js/dashboard.js"></script>
+
+</body>
+</html>
